@@ -1,0 +1,71 @@
+# Landing page for MarkoWizard: check and render with
+#   python3 ~/repositories/rpg-icons/landing/landing.py build MarkoWizard
+# Write for someone who has never heard of the app: what it does for them, not how it works.
+name: MarkoWizard
+tagline: portfolio optimization in your browser
+class: wizard
+url: https://www.gustavofurtado.com/MarkoWizard/
+icon: docs/assets/icon.png
+icon_alt: "MarkoWizard icon: a wizard with a staff under a full moon"
+favicon: docs/assets/favicon.png
+card: docs/assets/readme-banner.webp
+links:
+  start: docs/web-app/
+  source: https://github.com/GusFurtado/MarkoWizard
+  releases: https://github.com/GusFurtado/MarkoWizard/releases
+labels:
+  start_close: Run the web app
+hero:
+  title: Find the best mix for your investments.
+  lede: >-
+    Pick a few stocks or funds and a history window. MarkoWizard downloads their prices,
+    finds the mix with the best return for its risk, and explains it in a report you can
+    explore.
+  note: Free and open source · Also a Python library
+  shots:
+    - src: docs/assets/screenshot-overview.webp
+      alt: Five assets, the report's headline numbers and the efficient frontier
+tour:
+  title: A portfolio report, worked out for you.
+  text: The classic Markowitz method, with every number explained next to it.
+  moments:
+    - title: See the trade-off
+      text: Every point on the curve is a portfolio built from your assets. Click or drag along it, and the whole report follows.
+      shot: docs/assets/screenshot-overview.webp
+      alt: The report's headline numbers above the efficient frontier
+    - title: Know what to hold
+      text: The best allocation as a donut chart, and a slider to blend in cash and see how risk and return change.
+      shot: docs/assets/screenshot-allocation.webp
+      alt: The optimal allocation, with a donut chart and a slider to blend in cash
+    - title: Spot what moves together
+      text: A correlation matrix of your assets, with the least correlated pair pointed out.
+      shot: docs/assets/screenshot-correlation.webp
+      alt: The correlation matrix in dark mode, with the least correlated pair
+promises:
+  title: Serious math, plain answers.
+  items:
+    - icon: chart-line
+      title: Efficient frontier
+      text: Every mix the optimizer can build from your assets, on one chart.
+    - icon: gauge
+      title: Maximum Sharpe
+      text: The portfolio that pays the most return for each unit of risk.
+    - icon: piggy-bank
+      title: Blend in cash
+      text: Mix the portfolio with a risk-free rate you set.
+    - icon: calendar
+      title: Any history window
+      text: One, two, five or ten years, or all the history there is.
+    - icon: file-code
+      title: A Python library too
+      text: The same math on PyPI, for your own notebooks and scripts.
+    - icon: palette
+      title: Six colour themes
+      text: Each in light and dark, named after RPG classes.
+close:
+  title: Run your own portfolio lab.
+  text: >-
+    MarkoWizard runs in your browser from one small Docker image, on your own computer or
+    home server. It needs an internet connection to download price history from Yahoo
+    Finance.
+  needs: Needs Docker · one command, then open localhost:8000

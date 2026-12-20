@@ -36,7 +36,7 @@ uv run --with-requirements backend/requirements.txt uvicorn backend.main:app --p
 
 ## Building the docs
 
-The docs site (https://www.gustavofurtado.com/MarkoWizard/) is built with
+The docs site (https://www.gustavofurtado.com/MarkoWizard/docs/) is built with
 [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and
 [mkdocstrings](https://mkdocstrings.github.io/) from `docs/` + docstrings in
 `markowizard/`. Preview locally with:
