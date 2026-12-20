@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "landing/index.html"
       - "markowizard/**"
       - "mkdocs.yml"
       - "uv.lock"
@@ -30,7 +31,20 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - run: uv sync --frozen --group docs
-      - run: uv run --frozen mkdocs build --strict
+      - run: uv run --frozen mkdocs build --strict -d site/docs
+      - name: Landing page at the root, old docs addresses kept working
+        run: |
+          cp landing/index.html site/index.html
+          cp site/docs/404.html site/404.html
+          # Images linked from outside (PyPI READMEs, link previews) keep their old address.
+          cp -r site/docs/assets site/assets
+          # Every old docs address /<page>/ now lives at /docs/<page>/: leave a redirect behind.
+          ( cd site/docs && find . -mindepth 2 -name index.html ) | while read -r f; do
+            d=${f#./}; d=${d%/index.html}
+            up=$(echo "$d" | sed 's|[^/][^/]*|..|g')
+            mkdir -p "site/$d"
+            printf '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s"><a href="%s">This page moved.</a>\n' "$up/docs/$d/" "$up/docs/$d/" "$up/docs/$d/" > "site/$d/index.html"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
